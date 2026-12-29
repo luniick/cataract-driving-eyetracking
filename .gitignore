@@ -1,0 +1,17 @@
+# participant data must never be committed
+data/
+eyedataanalysis/
+following_data/
+results/
+*.pkl
+*.csv
+*.log
+*.rec
+*.tmp
+
+.ipynb_checkpoints/
+__pycache__/
+.idea/
+.venv/
+.pytest_cache/
+*.egg-info/
