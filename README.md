@@ -4,7 +4,7 @@ Data pipeline and statistical analysis from my master's thesis *"Investigating t
 
 17 participants drove in the CARLA simulator in VR with eye tracking while a cataract filter was applied at four severity levels, in daylight and at night. This repository turns the raw simulator, eye-tracking and head-tracking recordings into features and tests how cataract severity and lighting affect eye movements and driving inputs.
 
-After the thesis I decided to analyse the data in a different way and rebuilt the code: a tested Python package, three notebooks, a synthetic dataset to run everything without participant data, and repeated-measures statistics. The notebooks used for the thesis are kept in [`notebooks/thesis_version/`](notebooks/thesis_version/).
+After the thesis I decided to analyse the data in a different way and rebuilt the code: a tested Python package, three notebooks, a synthetic dataset to run everything without participant data, and repeated-measures statistics.
 
 ## Study design
 
@@ -31,7 +31,6 @@ notebooks/
   1_preprocessing.ipynb     raw recordings -> one table per task
   2_features.ipynb          eye and head features, events, one row per trial
   3_statistics.ipynb        repeated-measures statistics and interaction plots
-  thesis_version/           the four notebooks as used for the thesis (outputs cleared)
 tests/                      37 pytest tests, including an end-to-end run on synthetic data
 ```
 
@@ -56,7 +55,7 @@ Without data in `data/raw/`, notebook 1 generates a synthetic study with 6 parti
 
 ## Results reported in the thesis
 
-These results were computed with the thesis version of the analysis. The rebuilt pipeline uses the approach described above, so its numbers can differ.
+These results were computed with the original analysis of the thesis. The rebuilt pipeline uses the approach described above, so its numbers can differ.
 
 - **Saccades:** at night, saccades were longer at 80 % severity than at the lower severity levels.
 - **Fixations:** fixation duration decreased with severity, with a severity × lighting interaction.
@@ -79,8 +78,12 @@ results/           written by notebook 3
 
 ## Credits
 
-The thesis version imports helpers (for example `local2World`) from `gazeShiftVorUtils.py`, a utility module provided by the research group at LMU as a starting point. It is not my code and is not included. The rebuilt package does not use it.
+The research group at LMU provided a utility module (`gazeShiftVorUtils.py`) as a starting point for the thesis analysis. It is not my code and is not included; the package in this repository does not use it.
 
 ## Tech
 
 Python · pandas · NumPy · SciPy · statsmodels · pytest · Matplotlib · Jupyter · CARLA · DReyeVR · Unreal Engine 4 (C++)
+
+## License
+
+MIT (see `LICENSE`). Covers the code in this repository only.
